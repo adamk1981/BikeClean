@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Bike Coach</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <div id="total-time" aria-live="polite" title="Total planned time"></div>
+    <div id="hr" class="hidden" title="Heart rate (bpm)"><span id="hr-val">--</span> bpm</div>
+    <div id="countdown" role="timer" aria-live="assertive">00:00</div>
+    <div id="hud">
+      <div class="hud-block" id="cadence-block">
+        <div class="label">Cadence</div>
+        <div class="value"><span id="cadence-val">--</span> rpm</div>
+      </div>
+      <div class="hud-block" id="resistance-block">
+        <div class="label">Resistance</div>
+        <div class="value"><span id="resistance-val">--</span></div>
+      </div>
+    </div>
+    <div id="progress" aria-hidden="true">
+      <div id="progress-bar"></div>
+    </div>
+    <div id="controls">
+      <button id="start-btn" disabled>Start Ride</button>
+      <button id="pause-btn" disabled>Pause</button>
+      <button id="reset-btn" disabled>Reset</button>
+    </div>
+
+    <!-- Chooser overlay -->
+    <div id="chooser" aria-modal="true">
+      <div class="sheet">
+        <h1>Bike Coach</h1>
+
+        <section class="step" id="step-type">
+          <h2>1) Choose ride type</h2>
+          <div class="pill-grid" role="group" aria-label="Ride type">
+            <button class="pill" data-type="endurance">Endurance</button>
+            <button class="pill" data-type="intervals">Intervals</button>
+            <button class="pill" data-type="hiit">HIIT</button>
+            <button class="pill" data-type="recovery">Recovery</button>
+          </div>
+        </section>
+
+        <section class="step" id="step-time">
+          <h2>2) Choose time</h2>
+          <div class="pill-grid" role="group" aria-label="Duration">
+            <button class="pill" data-min="10">10 min</button>
+            <button class="pill" data-min="20">20 min</button>
+            <button class="pill" data-min="30">30 min</button>
+            <button class="pill" data-min="45">45 min</button>
+          </div>
+        </section>
+
+        <section class="step" id="step-difficulty">
+          <h2>3) Choose difficulty</h2>
+          <div class="pill-grid" role="group" aria-label="Difficulty">
+            <button class="pill" data-diff="easy">Easy</button>
+            <button class="pill" data-diff="moderate">Moderate</button>
+            <button class="pill" data-diff="hard">Hard</button>
+          </div>
+        </section>
+
+        <div class="summary">
+          <div id="summary-text">Select options to build your ride.</div>
+          <button id="build-ride" disabled>Build ride</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spotify (optional) -->
+    <div id="spotify">
+      <details>
+        <summary>🎵 Spotify (optional)</summary>
+        <p>To play music, connect your Spotify Premium account in another tab/app and select the
+          <em>Bike Coach</em> device (once authorized). This demo includes hooks for the Web Playback SDK.</p>
+        <button id="spotify-connect">Connect Player</button>
+        <button id="spotify-play" disabled>Play/Pause</button>
+        <small>Note: Requires Spotify Premium + OAuth token. See README.</small>
+      </details>
+    </div>
+  </div>
+
+  <canvas id="confetti" class="hidden"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
